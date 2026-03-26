@@ -277,6 +277,13 @@ export function GlobalKPICards() {
             </div>
           </div>
         </div>
+
+        {/* Disclaimer */}
+        <div className="mt-3 px-4 py-2 bg-amber-50 border border-amber-300 rounded-md">
+          <p className="text-xs text-amber-800 font-medium">
+            <span className="font-bold">NOTE:</span> All the data in this dashboard is demo data. No real-world data is related to this.
+          </p>
+        </div>
       </div>
     </div>
   )
