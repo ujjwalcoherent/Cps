@@ -1267,9 +1267,10 @@ export async function processJsonDataAsync(
     }
 
     // Extract regions AND countries from "By Region" segment type as additional geographies
-    // This builds a full geography hierarchy: Global > Regions > Countries
+    // This builds a full geography hierarchy: Global > Regions > Countries > Sub-countries
     const regionGeographies: string[] = []
     const regionToCountries: Record<string, string[]> = {}
+    const subRegions: Record<string, string[]> = {} // Sub-regions (e.g., ASEAN -> [Indonesia, Malaysia, ...])
     const allCountries: string[] = []
     for (const topGeo of geographies) {
       const geoData = structureData[topGeo]
@@ -1297,6 +1298,21 @@ export async function processJsonDataAsync(
                 countries.forEach(country => {
                   if (!allCountries.includes(country)) {
                     allCountries.push(country)
+                  }
+                  // Check for sub-countries (3rd level) - e.g., ASEAN > Indonesia, Malaysia...
+                  const countryData = regionData[country]
+                  if (countryData && typeof countryData === 'object') {
+                    const subCountries = Object.keys(countryData).filter(key => {
+                      return key !== country && typeof countryData[key] === 'object' && !Array.isArray(countryData[key])
+                    })
+                    if (subCountries.length > 0) {
+                      subRegions[country] = subCountries
+                      subCountries.forEach(subCountry => {
+                        if (!allCountries.includes(subCountry)) {
+                          allCountries.push(subCountry)
+                        }
+                      })
+                    }
                   }
                 })
               }
@@ -1364,6 +1380,7 @@ export async function processJsonDataAsync(
       global: filteredGeographies.filter(g => !regionGeographies.includes(g) && !allCountries.includes(g)),
       regions: regionGeographies,
       countries: regionToCountries,
+      ...(Object.keys(subRegions).length > 0 ? { sub_regions: subRegions } : {}),
       all_geographies: filteredGeographies
     }
 
@@ -1472,7 +1489,7 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Normothermic Machine Perfusion Market',
+      market_name: 'Global Cyber-Physical Systems(CPS)  Market',
       market_type: 'Market Analysis',
       industry: 'Healthcare & Pharmaceuticals',
       years: allYears,

@@ -29,19 +29,20 @@ export function GeographyMultiSelect() {
   }, [isOpen])
 
   // Build hierarchical geography structure
-  const { globalItems, regions, countries, hasHierarchy, flatOptions } = useMemo(() => {
+  const { globalItems, regions, countries, subRegions, hasHierarchy, flatOptions } = useMemo(() => {
     if (!data || !data.dimensions?.geographies) {
-      return { globalItems: [], regions: [], countries: {} as Record<string, string[]>, hasHierarchy: false, flatOptions: [] }
+      return { globalItems: [], regions: [], countries: {} as Record<string, string[]>, subRegions: {} as Record<string, string[]>, hasHierarchy: false, flatOptions: [] }
     }
 
     const geo = data.dimensions.geographies
     const globalItems = geo.global || []
     const regions = geo.regions || []
     const countries = geo.countries || {}
+    const subRegions = geo.sub_regions || {}
     const hasHierarchy = regions.length > 0
     const flatOptions = geo.all_geographies || []
 
-    return { globalItems, regions, countries, hasHierarchy, flatOptions }
+    return { globalItems, regions, countries, subRegions, hasHierarchy, flatOptions }
   }, [data])
 
   // Filter items based on search
@@ -106,6 +107,50 @@ export function GeographyMultiSelect() {
     </label>
   )
 
+  // Render a country that may have sub-regions (e.g., ASEAN)
+  const renderCountry = (country: string, indent: number) => {
+    const subRegionCountries = subRegions[country] || []
+    const hasSubRegions = subRegionCountries.length > 0
+    const isExpanded = expandedRegions.has(country)
+
+    if (!hasSubRegions) {
+      return renderCheckbox(country, indent)
+    }
+
+    return (
+      <div key={country}>
+        <div className="flex items-center hover:bg-blue-50">
+          <button
+            onClick={(e) => { e.stopPropagation(); toggleRegionExpand(country) }}
+            className="p-1 hover:bg-gray-200 rounded"
+            style={{ marginLeft: `${indent * 20}px` }}
+          >
+            {isExpanded
+              ? <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
+              : <ChevronRight className="h-3.5 w-3.5 text-gray-500" />
+            }
+          </button>
+          <label
+            className="flex items-center py-1.5 cursor-pointer flex-1"
+            style={{ paddingLeft: '2px', paddingRight: '12px' }}
+          >
+            <input
+              type="checkbox"
+              checked={filters.geographies.includes(country)}
+              onChange={() => handleToggle(country)}
+              className="mr-2 h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
+            />
+            <span className="text-sm text-black font-medium flex-1">{country}</span>
+            {filters.geographies.includes(country) && (
+              <Check className="h-3.5 w-3.5 text-blue-600 flex-shrink-0" />
+            )}
+          </label>
+        </div>
+        {isExpanded && subRegionCountries.map(subCountry => renderCheckbox(subCountry, indent + 2))}
+      </div>
+    )
+  }
+
   const renderRegion = (region: string) => {
     const regionCountries = countries[region] || []
     const isExpanded = expandedRegions.has(region)
@@ -141,7 +186,7 @@ export function GeographyMultiSelect() {
             )}
           </label>
         </div>
-        {isExpanded && regionCountries.map(country => renderCheckbox(country, 2))}
+        {isExpanded && regionCountries.map(country => renderCountry(country, 2))}
       </div>
     )
   }

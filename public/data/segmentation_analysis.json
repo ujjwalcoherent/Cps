@@ -1,28 +1,191 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Offering Type": {
+      "Security Solutions": {
+        "Asset Discovery & Visibility": {
+          "Passive & Active Industrial Asset Discovery": {},
+          "OT Device Fingerprinting": {},
+          "Industrial Network Topology Mapping": {},
+          "Industrial Asset Inventory Management": {},
+          "CPS Environment Visualization": {}
+        },
+        "Vulnerability & Risk Management": {
+          "OT Vulnerability Scanning": {},
+          "Industrial Configuration Risk Management": {},
+          "Industrial Risk Scoring & Posture Assessment": {},
+          "Patch Management": {},
+          "CPS Risk Modeling": {}
+        },
+        "Network Security & Segmentation": {
+          "Industrial Firewall Platforms": {},
+          "Network Segmentation & Micro-Segmentation": {},
+          "Industrial Network Access Control (NAC)": {},
+          "Industrial Deep Packet Inspection": {},
+          "Secure Industrial Gateways": {}
+        },
+        "Secure Remote Access": {
+          "Industrial VPN Platforms": {},
+          "Zero Trust Network Access (ZTNA) for OT": {},
+          "Secure Vendor & Privileged Remote Access": {},
+          "Remote Maintenance Security Systems": {}
+        },
+        "Endpoint & Device Security": {
+          "PLC & Industrial Workstation Protection": {},
+          "Embedded Device Runtime Protection": {},
+          "Industrial EDR/XDR Platforms": {},
+          "Firmware Integrity Monitoring & Secure Update": {},
+          "Device Identity Management & Attestation": {}
+        },
+        "Control System & ICS Security": {
+          "SCADA & DCS Security Platforms": {},
+          "PLC Configuration Monitoring": {},
+          "ICS Anomaly Detection": {},
+          "Industrial Process Integrity & Control Logic Validation": {}
+        },
+        "Threat Detection & Monitoring": {
+          "Behavioral & Process Anomaly Detection": {},
+          "AI-driven Industrial Threat Detection": {},
+          "Industrial Threat Intelligence": {},
+          "Industrial SIEM Platforms": {}
+        },
+        "Identity & Access Management (IAM)": {
+          "Privileged Access Management (PAM) for OT": {},
+          "Role-based Access Control (RBAC)": {},
+          "Industrial Identity Governance": {},
+          "Device & Operator Authentication": {}
+        },
+        "Incident Response & Recovery": {
+          "Industrial SOC Platforms": {},
+          "Security Orchestration & Automation (SOAR)": {},
+          "Automated Threat Containment": {},
+          "Industrial Digital Forensics & Disaster Recovery": {}
+        },
+        "AI-Driven & Autonomous Defense": {
+          "GenAI SOC Copilots & Automated Triage": {},
+          "Autonomous Threat Investigation & Response Agents": {},
+          "Self-learning Industrial Defense Systems": {},
+          "Natural Language Security Analytics": {}
+        },
+        "Application & Platform Security": {
+          "Industrial Application & API security": {},
+          "Industrial IoT Platform Security": {},
+          "Runtime Application Protection": {},
+          "Secure Industrial Data Platforms": {}
+        },
+        "Digital Twin Security": {},
+        "Supply Chain & Lifecycle Security": {
+          "SBOM Management & Vulnerability Monitoring": {},
+          "Firmware & Hardware Supply Chain Security": {},
+          "Secure Manufacturing Provisioning": {},
+          "Product Lifecycle Security Management": {}
+        }
+      },
+      "Services": {
+        "Professional Services": {
+          "Security Strategy & Architecture Consulting": {},
+          "Security Assessment & Testing": {},
+          "Regulatory & Compliance Consulting": {},
+          "Integration & Implementation Services": {}
+        },
+        "Managed Security Services": {
+          "Managed Detection & Response (MDR)": {
+            "OT MDR services": {},
+            "Industrial Threat Monitoring & Hunting": {}
+          },
+          "Managed Security Operations": {
+            "Managed OT SOC Services": {},
+            "Continuous Industrial Security Monitoring": {}
+          },
+          "Managed Risk & Compliance": {
+            "Managed Vulnerability Management": {},
+            "Continuous Compliance Monitoring": {}
+          }
+        }
+      }
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Deployment Model": {
+      "On-Premise": {
+        "Appliances": {},
+        "Air-Gapped Infrastructure": {}
+      },
+      "Cloud-Based": {
+        "Cloud-Native Platforms": {},
+        "Centralized Analytics": {}
+      },
+      "Edge-Based": {
+        "Edge Gateways": {},
+        "Embedded Edge Security Modules": {}
+      },
+      "Hybrid": {
+        "Edge Detection + Cloud Analytics": {},
+        "Distributed Architectures": {}
+      }
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By CPS Asset Type": {
+      "Industrial Control Systems": {
+        "SCADA": {},
+        "PLC": {},
+        "DCS": {},
+        "RTU": {}
+      },
+      "Industrial IoT Devices": {
+        "Sensors": {},
+        "Smart Meters": {},
+        "Gateways": {},
+        "Edge Devices": {}
+      },
+      "Autonomous Systems": {
+        "Industrial Robots": {},
+        "Autonomous Vehicles": {},
+        "Drones": {}
+      },
+      "Smart Infrastructure Systems": {
+        "Smart Grids": {},
+        "ITS": {},
+        "BAS": {},
+        "Environmental Monitoring": {}
+      },
+      "Critical Infrastructure Systems": {
+        "Energy": {},
+        "Water": {},
+        "Transportation": {},
+        "Defense": {}
+      }
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+    "By Industry Vertical": {
+      "Industrial & Manufacturing": {
+        "Discrete, Process & Smart Manufacturing": {},
+        "Automotive (EV & Autonomous Vehicle Ecosystems)": {},
+        "Semiconductor & Electronics Manufacturing": {},
+        "Chemical": {},
+        "Food & Beverage": {},
+        "Industrial Machinery": {},
+        "Oil & Gas": {}
+      },
+      "Critical Infrastructure": {
+        "Energy & Utilities": {},
+        "Water & Wastewater": {},
+        "Transportation": {
+          "Air": {},
+          "Rail": {},
+          "Maritime": {},
+          "Road": {}
+        }
+      },
+      "Regulated Industries": {
+        "Healthcare (Hospitals, Providers, Medical Devices)": {},
+        "Biopharma & Pharmaceutical Manufacturing": {},
+        "Financial Infrastructure (ATM & Branch Networks)": {}
+      },
+      "Built & High-Security Environments": {
+        "Smart Buildings & Building Automation": {},
+        "Aerospace & Defense": {}
+      }
+    },
+    "By Organization Size": {
+      "Large enterprises": {},
+      "Mid-size enterprises": {},
+      "Small & medium enterprises (SMEs)": {}
     },
     "By Region": {
       "North America": {
@@ -36,6 +199,7 @@
         "France": {},
         "Spain": {},
         "Russia": {},
+        "Nordics": {},
         "Rest of Europe": {}
       },
       "Asia Pacific": {
@@ -43,13 +207,21 @@
         "India": {},
         "Japan": {},
         "South Korea": {},
-        "ASEAN": {},
+        "ASEAN": {
+          "Indonesia": {},
+          "Malaysia": {},
+          "Philippines": {},
+          "Singapore": {},
+          "Thailand": {},
+          "Vietnam": {},
+          "Rest of ASEAN": {}
+        },
+        "Taiwan": {},
         "Australia": {},
         "Rest of Asia Pacific": {}
       },
       "Latin America": {
         "Brazil": {},
-        "Argentina": {},
         "Mexico": {},
         "Rest of Latin America": {}
       },

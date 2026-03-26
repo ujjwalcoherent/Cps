@@ -21,6 +21,7 @@ export interface GeographyDimension {
   global: string[];
   regions: string[];
   countries: Record<string, string[]>;
+  sub_regions?: Record<string, string[]>; // Sub-regions within countries (e.g., ASEAN -> [Indonesia, Malaysia, ...])
   all_geographies: string[];
 }
 
